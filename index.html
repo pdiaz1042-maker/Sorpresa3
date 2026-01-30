@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es" class="h-full">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorpresa Especial</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body { box-sizing: border-box; }
+.font-elegant { font-family: 'Cormorant Garamond', Georgia, serif; }
+.font-soft { font-family: 'Quicksand', 'Segoe UI', sans-serif; }
+.page { display: none; opacity: 0; transition: opacity 0.8s ease-in-out; }
+.page.active { display: flex; opacity: 1; }
+.ticket-container { perspective: 1000px; }
+.ticket { background: linear-gradient(135deg, #fefdfb 0%, #f5f0e8 100%); border: 3px dashed #d4a574; position: relative; animation: float 3s ease-in-out infinite; }
+.ticket::before, .ticket::after { content: ''; position: absolute; width: 30px; height: 30px; background: #e8ddd0; border-radius: 50%; top: 50%; transform: translateY(-50%); }
+.ticket::before { left: -18px; }
+.ticket::after { right: -18px; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-10px) rotate(1deg); } }
+@keyframes sparkle { 0%,100% { opacity:0; transform: scale(0); } 50% { opacity:1; transform: scale(1); } }
+.sparkle { position: absolute; font-size: 1.5rem; animation: sparkle 2s ease-in-out infinite; }
+@keyframes fadeInUp { from { opacity:0; transform: translateY(30px); } to { opacity:1; transform: translateY(0); } }
+.fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+.delay-1 { animation-delay: 0.2s; opacity: 0; }
+.delay-2 { animation-delay: 0.4s; opacity: 0; }
+.delay-3 { animation-delay: 0.6s; opacity: 0; }
+.delay-4 { animation-delay: 0.8s; opacity: 0; }
+.delay-5 { animation-delay: 1s; opacity: 0; }
+.btn-elegant { background: linear-gradient(135deg, #d4a574 0%, #c49466 100%); color:white; padding:1rem 2.5rem; border-radius:50px; font-weight:600; letter-spacing:0.5px; transition: all 0.3s ease; box-shadow:0 4px 15px rgba(212,165,116,0.4); }
+.btn-elegant:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212,165,116,0.5); }
+.video-container { position: relative; border-radius: 20px; overflow: hidden; box-shadow:0 20px 60px rgba(0,0,0,0.15); }
+@keyframes heartbeat { 0%,100% { transform: scale(1); } 25% { transform: scale(1.1); } 50% { transform: scale(1); } 75% { transform: scale(1.1); } }
+.heartbeat { animation: heartbeat 1.5s ease-in-out infinite; }
+.reveal-text { background: linear-gradient(135deg, #d4a574 0%, #b8956a 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.eco-frame { border: 8px solid #f5f0e8; box-shadow: 0 25px 80px rgba(0,0,0,0.2), inset 0 0 30px rgba(212,165,116,0.1); border-radius: 20px; }
+.confetti { position: fixed; pointer-events: none; z-index: 100; animation: confetti-fall 4s ease-in-out forwards; }
+@keyframes confetti-fall { 0% { transform: translateY(-100vh) rotate(0deg); opacity:1; } 100% { transform: translateY(100vh) rotate(720deg); opacity:0; } }
+</style>
+<body class="h-full font-soft overflow-auto">
+<div id="app-wrapper" class="w-full h-full bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50">
+
+<!-- PÁGINA 1 - TICKET -->
+<div id="page1" class="page active flex-col items-center justify-center min-h-full w-full px-4 py-8 relative overflow-hidden">
+  <span class="sparkle" style="top:10%; left:15%;">✨</span>
+  <span class="sparkle" style="top:20%; right:20%; animation-delay:0.5s;">💫</span>
+  <span class="sparkle" style="bottom:25%; left:10%; animation-delay:1s;">✨</span>
+  <span class="sparkle" style="bottom:15%; right:15%; animation-delay:1.5s;">💫</span>
+  <div class="ticket-container w-full max-w-md">
+    <div class="ticket rounded-2xl p-8 mx-6 shadow-2xl">
+      <h1 id="ticket-title" class="font-elegant text-4xl md:text-5xl text-center text-amber-800 mb-8 fade-in-up">🎟️ Ticket Especial</h1>
+      <div class="space-y-4 mb-8">
+        <div class="flex items-center gap-3 fade-in-up delay-1"><span class="text-amber-600 font-semibold">Destino:</span> <span id="destination-text" class="text-amber-800 font-elegant text-lg italic">Una nueva aventura</span></div>
+        <div class="flex items-center gap-3 fade-in-up delay-2"><span class="text-amber-600 font-semibold">Salida:</span> <span class="text-amber-800 font-elegant text-lg italic">Muy pronto</span></div>
+        <div class="flex items-center gap-3 fade-in-up delay-3"><span class="text-amber-600 font-semibold">Estado:</span> <span class="text-green-600 font-semibold flex items-center gap-2">✓ Confirmado</span></div>
+      </div>
+      <div class="border-t-2 border-dashed border-amber-300 my-6"></div>
+      <p class="text-center text-amber-700 text-sm italic mb-6 fade-in-up delay-4">Este ticket es válido para una sorpresa<br>que cambiará tu vida 🤍</p>
+      <div class="text-center fade-in-up delay-5"><button onclick="goToPage(2)" class="btn-elegant font-soft text-lg"> 👉 Usar ticket </button></div>
+    </div>
+  </div>
+</div>
+
+<!-- PÁGINA 2 - VIDEO -->
+<div id="page2" class="page flex-col items-center justify-center min-h-full w-full px-4 py-8">
+  <div class="w-full max-w-lg">
+    <h2 class="font-elegant text-3xl md:text-4xl text-center text-amber-800 mb-8 fade-in-up">🤍 Un mensaje especial para ti</h2>
+    <div class="video-container bg-gray-900 aspect-video mb-4 fade-in-up delay-1">
+      <!-- Aquí tu video real -->
+      <video class="w-full h-full object-cover" controls>
+        <source src="video1.mp4" type="video/mp4">
+        Tu navegador no soporta videos.
+      </video>
+    </div>
+    <p class="text-center text-amber-600 text-sm mb-8 fade-in-up delay-2">Activen el sonido 🎶</p>
+    <div class="text-center fade-in-up delay-3"><button onclick="goToPage(3)" class="btn-elegant font-soft text-lg"> 👉 Continuar </button></div>
+  </div>
+</div>
+
+<!-- PÁGINA 3 - TEXTO EMOTIVO -->
+<div id="page3" class="page flex-col items-center justify-center min-h-full w-full px-4 py-8">
+  <div class="w-full max-w-lg text-center">
+    <div id="emotional-text" class="space-y-6">
+      <p class="font-elegant text-2xl md:text-3xl text-amber-800 fade-in-up">Hay viajes que no se planean…</p>
+      <p class="font-elegant text-2xl md:text-3xl text-amber-800 fade-in-up delay-1">pero llegan para quedarse 🤍</p>
+      <p class="font-elegant text-2xl md:text-3xl text-amber-800 fade-in-up delay-2">Este es uno de ellos</p>
+      <p class="font-elegant text-3xl md:text-4xl text-amber-900 font-semibold fade-in-up delay-3">Prepárate para un nuevo título…</p>
+    </div>
+    <div class="mt-12 fade-in-up delay-5"><button onclick="goToPage(4)" class="btn-elegant font-soft text-lg"> 👉 Continuar </button></div>
+  </div>
+</div>
+
+<!-- PÁGINA 4 - REVELACIÓN FINAL -->
+<div id="page4" class="page flex-col items-center justify-center min-h-full w-full px-4 py-8 relative">
+  <div id="confetti-container"></div>
+  <div class="w-full max-w-lg text-center">
+    <h1 id="reveal-title" class="font-elegant text-4xl md:text-6xl reveal-text mb-8 heartbeat fade-in-up">🍼 ¡Vas a ser tia !</h1>
+    <div class="eco-frame bg-white p-4 mb-8 mx-auto max-w-sm fade-in-up delay-1">
+      <div class="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 rounded-lg flex items-center justify-center">
+        <div class="text-center p-6">
+          <div class="text-7xl mb-4">👶</div>
+          <img 
+  src="imagen1.jpg" 
+  alt="Ecografía del bebé"
+  class="w-full mt-4 rounded-lg object-cover"
+/>
+        </div>
+      </div>
+    </div>
+    <p class="font-elegant text-xl md:text-2xl text-amber-700 mb-2 fade-in-up delay-2">Muy pronto… alguien te llamará así 🤍</p>
+    <p id="final-message" class="font-elegant text-2xl md:text-3xl text-amber-800 font-semibold italic mb-8 fade-in-up delay-3">Con todo nuestro amor</p>
+    <div class="fade-in-up delay-4"><button onclick="restart()" class="btn-elegant font-soft text-lg"> 🔄 Volver a reproducir </button></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+let currentPage = 1;
+function goToPage(pageNum) {
+  document.getElementById(`page${currentPage}`).classList.remove('active');
+  document.getElementById(`page${pageNum}`).classList.add('active');
+  currentPage = pageNum;
+  if(pageNum === 4) setTimeout(createMagicConfetti, 500);
+}
+function restart() {
+  currentPage=1;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page1').classList.add('active');
+}
+
+// Confeti mágico para la revelación final
+function createMagicConfetti() {
+  const container = document.getElementById('confetti-container');
+  const emojis = ['✨','💖','🌟','🎇','💫','🎆'];
+  for(let i=0;i<80;i++){
+    setTimeout(()=>{
+      const confetti=document.createElement('div');
+      confetti.className='confetti';
+      confetti.style.left=Math.random()*100+'%';
+      confetti.style.fontSize=(Math.random()*30+15)+'px';
+      confetti.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+      confetti.style.animationDuration=(Math.random()*3+2)+'s';
+      container.appendChild(confetti);
+      setTimeout(()=>confetti.remove(),5000);
+    }, i*70);
+  }
+}
+</script>
+</body>
+</html>
